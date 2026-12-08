@@ -1,0 +1,101 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Fix any field $K$ and any integer $n\\ge 4$. Let $A$ be an $n$-dimensional $K$-vector space with a commutative bilinear multiplication $\\mu:A\\times A\\to A$.",
+      "id": "field-and-input",
+      "lean_fragment": "∀ (K : Type u) [Field K] (A : Type v) [AddCommGroup A] [Module K A]\n    [FiniteDimensional K A] (μ : A →ₗ[K] A →ₗ[K] A),\n    (∀ x y, μ x y = μ y x) →\n    ∀ n : ℕ, Module.finrank K A = n → 4 ≤ n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "An evolution algebra $(E,\\nu)$ has a commutative bilinear multiplication and a natural basis $(e_i)$ with $\\nu(e_i,e_j)=0$ for $i\\ne j$.",
+      "id": "ambient-evolution-algebra",
+      "lean_fragment": "(∀ x y, ν x y = ν y x) ∧\n        (∃ (J : Type) (b : Module.Basis J K (I → K)),\n          ∀ i j, i ≠ j → ν (b i) (b j) = 0)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "injective linear map $f:A\\to E$ preserving multiplication",
+      "id": "algebra-embedding",
+      "lean_fragment": "Function.Injective f ∧\n        (∀ x y, f (μ x y) = ν (f x) (f y))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "with $E^2\\subseteq f(A)$, where $E^2=\\operatorname{span}_K\\{\\nu(u,v):u,v\\in E\\}$. In particular, $f(A)$ is an ideal of $E$.",
+      "id": "envelope-and-ideal",
+      "lean_fragment": "Submodule.span K {z | ∃ x y, ν x y = z} ≤ LinearMap.range f",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\dim_K E\\le \\frac{n(n+1)}{2}-1",
+      "id": "strict-bound",
+      "lean_fragment": "Module.finrank K (I → K) ≤ n * (n + 1) / 2 - 1",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-28ddcd9df8b48577df38aa6f20b4f5dd9396f305",
+  "reading": {
+    "en": {
+      "contribution": "For every field and every commutative algebra of dimension n ≥ 4, the target asks for a finite evolution envelope with dimension at most n(n+1)/2 − 1. The pinned construction supplies this witness and covers dimension four and characteristic two.",
+      "credit": "The attainment question is due to Cristina Costoya, Amir Fernández Ouaridi and Antonio Viruel (arXiv:2609.32784v1, Q3.7). Ivan Kaygorodov, Cándido Martín González and Antonio Viruel restate it for ideal embeddings (arXiv:2610.22248v1, Q42, first sentence). Dylan Z. Liu gives the all-field classification for n ≥ 1 in Theorem 1.2 (DOI 10.5281/zenodo.23608107). TrureTuring's pinned EvolutionEnvelopeBound.result provides the formal constructive bound for n ≥ 4.",
+      "motivation": "The triangular embedding bound counts a separate coordinate for every mixed basis pair. Question 3.7 asks whether the least dimension can reach that bound.",
+      "statement": "Fix any field $K$ and any integer $n\\ge 4$. Let $A$ be an $n$-dimensional $K$-vector space with a commutative bilinear multiplication $\\mu:A\\times A\\to A$. An evolution algebra $(E,\\nu)$ has a commutative bilinear multiplication and a natural basis $(e_i)$ with $\\nu(e_i,e_j)=0$ for $i\\ne j$. An evolution envelope of $A$ is such an algebra together with an injective linear map $f:A\\to E$ preserving multiplication, with $E^2\\subseteq f(A)$, where $E^2=\\operatorname{span}_K\\{\\nu(u,v):u,v\\in E\\}$. In particular, $f(A)$ is an ideal of $E$.\n\nDoes every such $A$ admit a finite-dimensional evolution envelope $(E,f)$ satisfying\n$$\n\\dim_K E\\le \\frac{n(n+1)}{2}-1?\n$$\nEquivalently, is the triangular upper bound for the minimal evolution dimension $\\operatorname{edim}(A)$ unattainable for every field and every $n\\ge4$? Here $\\operatorname{edim}(A)$ is the minimum dimension of an evolution algebra admitting an algebra embedding of $A$; Proposition 3.2 shows that restricting to evolution envelopes gives the same minimum and hence the same minimum for ideal embeddings.",
+      "title": "Evolution-envelope attainment in dimensions at least four (Costoya–Fernández Ouaridi–Viruel Question 3.7 and KMV Question 42)"
+    },
+    "zh": {
+      "contribution": "目标要求任意域上每个 n ≥ 4 维交换代数都有维数至多 n(n+1)/2 − 1 的有限维进化包络。固定上游构造给出所需包络，覆盖四维和特征二。",
+      "credit": "Cristina Costoya、Amir Fernández Ouaridi 与 Antonio Viruel 在 arXiv:2609.32784v1 问题 3.7 提出可达到性问题。Ivan Kaygorodov、Cándido Martín González 与 Antonio Viruel 在 arXiv:2610.22248v1 问题 42 首句以理想嵌入重述。Dylan Z. Liu 在定理 1.2（DOI 10.5281/zenodo.23608107）给出所有域上 n ≥ 1 的分类。TrureTuring 的固定声明 EvolutionEnvelopeBound.result 给出 n ≥ 4 的构造性形式化上界。",
+      "motivation": "三角嵌入上界为基向量的每一对混合乘积预留一个坐标。问题 3.7 问最小维数能否达到该上界。",
+      "statement": "任取域 $K$ 和整数 $n\\ge4$。设 $A$ 是一个 $n$ 维 $K$-向量空间，带有交换双线性乘法 $\\mu:A\\times A\\to A$。进化代数 $(E,\\nu)$ 具有交换双线性乘法及自然基 $(e_i)$，满足 $i\\ne j$ 时 $\\nu(e_i,e_j)=0$。$A$ 的进化包络是这样的代数连同保持乘法的单射线性映射 $f:A\\to E$，且 $E^2\\subseteq f(A)$，其中 $E^2=\\operatorname{span}_K\\{\\nu(u,v):u,v\\in E\\}$。因此 $f(A)$ 是 $E$ 的理想。\n\n每个这样的 $A$ 是否都存在一个有限维进化包络 $(E,f)$，满足\n$$\n\\dim_K E\\le \\frac{n(n+1)}{2}-1\n$$\n等价地，对任意域和任意 $n\\ge4$，最小进化维数 $\\operatorname{edim}(A)$ 的三角上界是否都不可达到？这里 $\\operatorname{edim}(A)$ 是允许 $A$ 代数嵌入的进化代数维数的最小值。命题 3.2 表明限制为进化包络得到相同最小值，故也等于理想嵌入的最小维数。",
+      "title": "至少四维时进化包络三角上界的可达到性（Costoya–Fernández Ouaridi–Viruel 问题 3.7 与 KMV 问题 42）"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-023412-C9AC-CFVEvolutionEnvelopeAttainmentDimAtLeastFour",
+  "review_scope": {
+    "boundary_cases": "The first dimension is n = 4 with upper bound 9. For n ≥ 4 the natural subtraction is exact since the triangular number is at least 10. Liu's lower-dimensional results are literature context.",
+    "correspondence": {
+      "conclusion": "Every input admits a genuine finite evolution envelope of dimension at most n(n+1)/2 − 1.",
+      "correspondence": "For each K and n ≥ 4, nonattainment of the triangular bound is equivalent to the universal strict upper bound on the least embedding dimension. Proposition 3.2 supplies an envelope at that dimension. Finite coordinate presentation is obtained by a basis isomorphism.",
+      "definitions": "The evolution-algebra basis condition and CFV Definition 3.1 are explicit in the Lean target. CFV Proposition 3.2 projects the product into the image on the same underlying space, so the three minima over embeddings, ideal embeddings and envelopes agree.",
+      "hypotheses": "All fields K, including characteristic two and the two- and three-element fields, and any finite-dimensional K-vector space A in an independent universe. The product is arbitrary commutative bilinear multiplication.",
+      "reviewer": "site-review-sFnHXxMZdw-fQo-Sm1r2aN82wbk5gPqh2NJNbXS0SFw",
+      "scope": "The n ≥ 4 attainment clause is covered in full. Q42 also asks about uniqueness and infinite-dimensional embeddings. Liu's Theorem 1.2 is separately credited for the wider written solution.",
+      "source_statement": "CFV arXiv:2609.32784v1, §3, Q3.7, p. 7 asks whether edim(A) can equal n(n+1)/2 for an n-dimensional commutative algebra over a fixed field. KMV arXiv:2610.22248v1, §2.2.6, Q42, p. 26, first sentence asks about attainment using ideal embeddings."
+    },
+    "dependencies": "The frozen target uses Mathlib basis and dimension APIs. For the mathematical equivalence use CFV Definition 3.1, Proposition 3.2 and Theorem 3.5. The separate adapter compiles against trureturing ae730907a652f2aa2eabd563a82c9a38e038b9d3 and applies EvolutionEnvelopeBound.result (lines 684–695).",
+    "domains": "All fields K, including characteristic two and the two- and three-element fields, and any finite-dimensional K-vector space A in an independent universe. The product is arbitrary commutative bilinear multiplication.",
+    "nonvacuity": "Every field has the permitted input spaces Kⁿ for every n ≥ 4, for example with zero product. CFV's finite embedding theorem makes the finite minimum well-defined. The Lean conclusion constructs a witness.",
+    "preparer": "site-publication-28ddcd9df8b48577df38aa6f20b4f5dd9396f305",
+    "reviewer": "site-review-sFnHXxMZdw-fQo-Sm1r2aN82wbk5gPqh2NJNbXS0SFw",
+    "source_sha256": "e69822d5e422d5ad2f34f6538f8541ffc5370b7f8989d7b5d8e8a64831937e80",
+    "target_digest": "9767d5887fbfffd5da5ea3b6cad596f00a2020f4a62a8553c7dd0e37dbc6965c"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Cristina Costoya",
+      "Amir Fernández Ouaridi",
+      "Antonio Viruel"
+    ],
+    "locator": "CFV arXiv:2609.32784v1, §3, Question 3.7 (p. 7), restricted to n≥4; equivalently the first sentence of KMV Question 42, arXiv:2610.22248v1, §2.2.6 (p. 26). Definition 3.1 and Proposition 3.2 identify the envelope, embedding and ideal-embedding minima.",
+    "path": "README.md",
+    "prior_credit": "Costoya, Fernández Ouaridi and Viruel introduced the minimal envelope construction and triangular upper bound (Theorem 2.1, Definition 3.1, Proposition 3.2, Theorem 3.5, Corollary 3.6). The attainment question was restated by Kaygorodov, Martín González and Viruel. Dylan Z. Liu subsequently answered it for all fields and dimensions n≥1 (Theorem 1.2, DOI 10.5281/zenodo.23608107). Liu proves nonattainment for n≥4 and characterizes the existence of attaining algebras for n≤3 as stated above. The trureturing team provides a direct all-field construction with a strict one-coordinate saving in D5/S3/QuadraticForms/EvolutionAlgebras/EvolutionEnvelopeBound.result at commit ae730907a652f2aa2eabd563a82c9a38e038b9d3, including dimension four.",
+    "revision": "28ddcd9df8b48577df38aa6f20b4f5dd9396f305",
+    "sha256": "e69822d5e422d5ad2f34f6538f8541ffc5370b7f8989d7b5d8e8a64831937e80"
+  },
+  "source_digest": "e69822d5e422d5ad2f34f6538f8541ffc5370b7f8989d7b5d8e8a64831937e80",
+  "sources": {
+    "README.md": {
+      "sha256": "e69822d5e422d5ad2f34f6538f8541ffc5370b7f8989d7b5d8e8a64831937e80"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.LinearAlgebra.Basis.Basic\nimport Mathlib.LinearAlgebra.Dimension.Finrank\nimport Mathlib.LinearAlgebra.FiniteDimensional.Basic\n\nuniverse u v\n\n/-- Q3.7 of Costoya, Fernández Ouaridi and Viruel, and the attainment\nclause of KMV Question 42, restricted to dimensions at least four.\nAn evolution algebra has a commutative bilinear multiplication and a\nnatural basis. The product span condition defines an evolution envelope. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (K : Type u) [Field K] (A : Type v) [AddCommGroup A] [Module K A]\n    [FiniteDimensional K A] (μ : A →ₗ[K] A →ₗ[K] A),\n    (∀ x y, μ x y = μ y x) →\n    ∀ n : ℕ, Module.finrank K A = n → 4 ≤ n →\n      ∃ (I : Type) (_ : Fintype I)\n        (ν : (I → K) →ₗ[K] (I → K) →ₗ[K] (I → K))\n        (f : A →ₗ[K] (I → K)),\n        (∀ x y, ν x y = ν y x) ∧\n        (∃ (J : Type) (b : Module.Basis J K (I → K)),\n          ∀ i j, i ≠ j → ν (b i) (b j) = 0) ∧\n        Function.Injective f ∧\n        (∀ x y, f (μ x y) = ν (f x) (f y)) ∧\n        Submodule.span K {z | ∃ x y, ν x y = z} ≤ LinearMap.range f ∧\n        Module.finrank K (I → K) ≤ n * (n + 1) / 2 - 1\n",
+    "state": "preparing",
+    "target_digest": "9767d5887fbfffd5da5ea3b6cad596f00a2020f4a62a8553c7dd0e37dbc6965c"
+  },
+  "target_id": "proposition"
+}

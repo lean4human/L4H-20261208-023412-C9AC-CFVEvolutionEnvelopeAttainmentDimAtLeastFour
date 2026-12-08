@@ -24,6 +24,30 @@
           "value": "在任意域上至少四维时节省一个维数，即排除了三角上界的可达到性。该结论将最小进化维数与双线性乘法及自然基的结构相联系，并覆盖特征二。"
         }
       },
+      "review": {
+        "boundary_cases": "The first dimension is n = 4 with upper bound 9. For n ≥ 4 the natural subtraction is exact since the triangular number is at least 10. Liu's lower-dimensional results are literature context.",
+        "correspondence": {
+          "conclusion": "Every input admits a genuine finite evolution envelope of dimension at most n(n+1)/2 − 1.",
+          "correspondence": "For each K and n ≥ 4, nonattainment of the triangular bound is equivalent to the universal strict upper bound on the least embedding dimension. Proposition 3.2 supplies an envelope at that dimension. Finite coordinate presentation is obtained by a basis isomorphism.",
+          "definitions": "The evolution-algebra basis condition and CFV Definition 3.1 are explicit in the Lean target. CFV Proposition 3.2 projects the product into the image on the same underlying space, so the three minima over embeddings, ideal embeddings and envelopes agree.",
+          "hypotheses": "All fields K, including characteristic two and the two- and three-element fields, and any finite-dimensional K-vector space A in an independent universe. The product is arbitrary commutative bilinear multiplication.",
+          "reviewer": "site-review-sFnHXxMZdw-fQo-Sm1r2aN82wbk5gPqh2NJNbXS0SFw",
+          "scope": "The n ≥ 4 attainment clause is covered in full. Q42 also asks about uniqueness and infinite-dimensional embeddings. Liu's Theorem 1.2 is separately credited for the wider written solution.",
+          "source_statement": "CFV arXiv:2609.32784v1, §3, Q3.7, p. 7 asks whether edim(A) can equal n(n+1)/2 for an n-dimensional commutative algebra over a fixed field. KMV arXiv:2610.22248v1, §2.2.6, Q42, p. 26, first sentence asks about attainment using ideal embeddings."
+        },
+        "dependencies": "The frozen target uses Mathlib basis and dimension APIs. For the mathematical equivalence use CFV Definition 3.1, Proposition 3.2 and Theorem 3.5. The separate adapter compiles against trureturing ae730907a652f2aa2eabd563a82c9a38e038b9d3 and applies EvolutionEnvelopeBound.result (lines 684–695).",
+        "domains": "All fields K, including characteristic two and the two- and three-element fields, and any finite-dimensional K-vector space A in an independent universe. The product is arbitrary commutative bilinear multiplication.",
+        "evidence": {
+          "audit_sha256": "c703ffba22f49b12becd651f9d5cfc25b1cb2c0263f1c77b60d51d40f9e4ca2e",
+          "owner_pull_request": 1,
+          "proposal_sha256": "149df35305c8f34c43cd71eea836e1ba7eb2445588298c93c14b54d3944c7490"
+        },
+        "nonvacuity": "Every field has the permitted input spaces Kⁿ for every n ≥ 4, for example with zero product. CFV's finite embedding theorem makes the finite minimum well-defined. The Lean conclusion constructs a witness.",
+        "preparer": "site-publication-28ddcd9df8b48577df38aa6f20b4f5dd9396f305",
+        "reviewer": "site-review-sFnHXxMZdw-fQo-Sm1r2aN82wbk5gPqh2NJNbXS0SFw",
+        "source_sha256": "e69822d5e422d5ad2f34f6538f8541ffc5370b7f8989d7b5d8e8a64831937e80",
+        "target_digest": "9767d5887fbfffd5da5ea3b6cad596f00a2020f4a62a8553c7dd0e37dbc6965c"
+      },
       "source": {
         "authors": [
           "Cristina Costoya",
@@ -36,7 +60,7 @@
         "revision": "28ddcd9df8b48577df38aa6f20b4f5dd9396f305",
         "sha256": "e69822d5e422d5ad2f34f6538f8541ffc5370b7f8989d7b5d8e8a64831937e80"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "9767d5887fbfffd5da5ea3b6cad596f00a2020f4a62a8553c7dd0e37dbc6965c"
     }
   }
