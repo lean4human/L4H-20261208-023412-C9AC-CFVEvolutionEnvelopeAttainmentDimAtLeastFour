@@ -9,5 +9,35 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-023412-C9AC-CFVEvolutionEnvelopeAttainmentDimAtLeastFour",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Fix any field $K$ and any integer $n\\ge 4$. Let $A$ be an $n$-dimensional $K$-vector space with a commutative bilinear multiplication $\\mu:A\\times A\\to A$. An evolution algebra $(E,\\nu)$ has a commutative bilinear multiplication and a natural basis $(e_i)$ with $\\nu(e_i,e_j)=0$ for $i\\ne j$. An evolution envelope of $A$ is such an algebra together with an injective linear map $f:A\\to E$ preserving multiplication, with $E^2\\subseteq f(A)$, where $E^2=\\operatorname{span}_K\\{\\nu(u,v):u,v\\in E\\}$. In particular, $f(A)$ is an ideal of $E$.\n\nDoes every such $A$ admit a finite-dimensional evolution envelope $(E,f)$ satisfying\n$$\n\\dim_K E\\le \\frac{n(n+1)}{2}-1?\n$$\nEquivalently, is the triangular upper bound for the minimal evolution dimension $\\operatorname{edim}(A)$ unattainable for every field and every $n\\ge4$? Here $\\operatorname{edim}(A)$ is the minimum dimension of an evolution algebra admitting an algebra embedding of $A$; Proposition 3.2 shows that restricting to evolution envelopes gives the same minimum and hence the same minimum for ideal embeddings.",
+          "title": "Evolution-envelope attainment in dimensions at least four (Costoya–Fernández Ouaridi–Viruel Question 3.7 and KMV Question 42)",
+          "value": "A one-dimensional saving excludes triangular-bound attainment in every dimension at least four over every field. It connects the minimum evolution dimension to the geometry of bilinear products and natural bases and covers characteristic two."
+        },
+        "zh": {
+          "statement": "任取域 $K$ 和整数 $n\\ge4$。设 $A$ 是一个 $n$ 维 $K$-向量空间，带有交换双线性乘法 $\\mu:A\\times A\\to A$。进化代数 $(E,\\nu)$ 具有交换双线性乘法及自然基 $(e_i)$，满足 $i\\ne j$ 时 $\\nu(e_i,e_j)=0$。$A$ 的进化包络是这样的代数连同保持乘法的单射线性映射 $f:A\\to E$，且 $E^2\\subseteq f(A)$，其中 $E^2=\\operatorname{span}_K\\{\\nu(u,v):u,v\\in E\\}$。因此 $f(A)$ 是 $E$ 的理想。\n\n每个这样的 $A$ 是否都存在一个有限维进化包络 $(E,f)$，满足\n$$\n\\dim_K E\\le \\frac{n(n+1)}{2}-1\n$$\n等价地，对任意域和任意 $n\\ge4$，最小进化维数 $\\operatorname{edim}(A)$ 的三角上界是否都不可达到？这里 $\\operatorname{edim}(A)$ 是允许 $A$ 代数嵌入的进化代数维数的最小值。命题 3.2 表明限制为进化包络得到相同最小值，故也等于理想嵌入的最小维数。",
+          "title": "至少四维时进化包络三角上界的可达到性（Costoya–Fernández Ouaridi–Viruel 问题 3.7 与 KMV 问题 42）",
+          "value": "在任意域上至少四维时节省一个维数，即排除了三角上界的可达到性。该结论将最小进化维数与双线性乘法及自然基的结构相联系，并覆盖特征二。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Cristina Costoya",
+          "Amir Fernández Ouaridi",
+          "Antonio Viruel"
+        ],
+        "locator": "CFV arXiv:2609.32784v1, §3, Question 3.7 (p. 7), restricted to n≥4; equivalently the first sentence of KMV Question 42, arXiv:2610.22248v1, §2.2.6 (p. 26). Definition 3.1 and Proposition 3.2 identify the envelope, embedding and ideal-embedding minima.",
+        "path": "README.md",
+        "prior_credit": "Costoya, Fernández Ouaridi and Viruel introduced the minimal envelope construction and triangular upper bound (Theorem 2.1, Definition 3.1, Proposition 3.2, Theorem 3.5, Corollary 3.6). The attainment question was restated by Kaygorodov, Martín González and Viruel. Dylan Z. Liu subsequently answered it for all fields and dimensions n≥1 (Theorem 1.2, DOI 10.5281/zenodo.23608107). Liu proves nonattainment for n≥4 and characterizes the existence of attaining algebras for n≤3 as stated above. The trureturing team provides a direct all-field construction with a strict one-coordinate saving in D5/S3/QuadraticForms/EvolutionAlgebras/EvolutionEnvelopeBound.result at commit ae730907a652f2aa2eabd563a82c9a38e038b9d3, including dimension four.",
+        "revision": "28ddcd9df8b48577df38aa6f20b4f5dd9396f305",
+        "sha256": "e69822d5e422d5ad2f34f6538f8541ffc5370b7f8989d7b5d8e8a64831937e80"
+      },
+      "state": "preparing",
+      "target_digest": "9767d5887fbfffd5da5ea3b6cad596f00a2020f4a62a8553c7dd0e37dbc6965c"
+    }
+  }
 }
