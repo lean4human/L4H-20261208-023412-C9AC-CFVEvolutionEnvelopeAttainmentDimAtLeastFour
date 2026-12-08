@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At n = 4 every field and every commutative product are included, including characteristic two and fields F₂ and F₃.",
+      "clause": "field-and-input",
+      "conclusion": "For each input satisfying these conditions, the target asks for existence of the envelope described in the remaining clauses.",
+      "definitions": "A module over a field models a vector space. A curried linear map is a bilinear product, and its displayed symmetry is commutativity.",
+      "dependencies": "The frozen target uses Mathlib basis and dimension APIs. For the mathematical equivalence use CFV Definition 3.1, Proposition 3.2 and Theorem 3.5. The separate adapter compiles against trureturing ae730907a652f2aa2eabd563a82c9a38e038b9d3 and applies EvolutionEnvelopeBound.result (lines 684–695).",
+      "hypotheses": "A is finite-dimensional with finrank n and commutative multiplication. Any field characteristic and cardinality are allowed.",
+      "nonvacuity": "For every K and every allowed n, Fin n → K with the zero product gives an input.",
+      "quantifiers": "The field and the input space are universally quantified in independent universes, and each n ≥ 4 is covered.",
+      "scope_and_credit": "The manuscript takes the arbitrary-field setup of CFV §3, with Q3.7 restricted to n ≥ 4.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Finite-dimensionality ensures the natural basis is finite. Basis squares are allowed to vanish.",
+      "clause": "ambient-evolution-algebra",
+      "conclusion": "The witness is an actual natural basis of the entire finite-dimensional ambient algebra.",
+      "definitions": "E = I → K with Fintype I. Every finite-dimensional K-space has an isomorphism with such coordinates, and multiplication, basis and embedding transport along it.",
+      "dependencies": "The frozen target uses Mathlib basis and dimension APIs. For the mathematical equivalence use CFV Definition 3.1, Proposition 3.2 and Theorem 3.5. The separate adapter compiles against trureturing ae730907a652f2aa2eabd563a82c9a38e038b9d3 and applies EvolutionEnvelopeBound.result (lines 684–695).",
+      "hypotheses": "The ambient multiplication is bilinear over the same K, with no associative or unital hypothesis.",
+      "nonvacuity": "The standard coordinate basis becomes a witness in the upstream construction, with commutativity and zero mixed products.",
+      "quantifiers": "A finite ambient index type I and bilinear ν are existential. Commutativity holds for all ambient vectors and mixed products vanish for all distinct natural basis indices.",
+      "scope_and_credit": "CFV §1 and Definition 3.1 use the ordinary evolution-algebra basis condition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The map is still injective for the zero product and in the first allowed dimension n = 4.",
+      "clause": "algebra-embedding",
+      "conclusion": "The image is a linear subspace isomorphic to A as an algebra.",
+      "definitions": "The binder f : A →ₗ[K] (I → K) ensures K-linearity. Function.Injective and the product identity express an algebra monomorphism.",
+      "dependencies": "The frozen target uses Mathlib basis and dimension APIs. For the mathematical equivalence use CFV Definition 3.1, Proposition 3.2 and Theorem 3.5. The separate adapter compiles against trureturing ae730907a652f2aa2eabd563a82c9a38e038b9d3 and applies EvolutionEnvelopeBound.result (lines 684–695).",
+      "hypotheses": "The embedding uses μ on A and ν on E over the same field.",
+      "nonvacuity": "The original basis coordinates appear in the upstream map f and ensure injectivity.",
+      "quantifiers": "There is one linear f for the given input, and multiplicativity is required for all pairs in A.",
+      "scope_and_credit": "CFV Definition 3.1 requires an algebra monomorphism. No unit-preservation condition is involved.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero product gives the zero span. CFV Proposition 3.2 projects any embedding's ambient product into the image and retains dimension, natural basis and multiplication on the image.",
+      "clause": "envelope-and-ideal",
+      "conclusion": "Every product with any member of f(A) is in the image, giving a two-sided ideal. The envelope condition includes even products of two inputs outside the image.",
+      "definitions": "Lean Submodule.span is the linear product span E² and LinearMap.range is the image subspace.",
+      "dependencies": "The frozen target uses Mathlib basis and dimension APIs. For the mathematical equivalence use CFV Definition 3.1, Proposition 3.2 and Theorem 3.5. The separate adapter compiles against trureturing ae730907a652f2aa2eabd563a82c9a38e038b9d3 and applies EvolutionEnvelopeBound.result (lines 684–695).",
+      "hypotheses": "The image is linear and E uses the commutative bilinear product ν.",
+      "nonvacuity": "The coordinate construction factors the entire ambient product through f. The upstream span definition is definitionally equal to the displayed span.",
+      "quantifiers": "All products of two ambient vectors generate the left submodule. The inclusion is into the full linear image of f.",
+      "scope_and_credit": "CFV Definition 3.1 and Proposition 3.2 explain why envelope, ideal-embedding and algebra-embedding minima coincide, proving the correspondence to KMV Q42.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 4 the bound is 9. The pinned proof treats n = 4 directly and n ≥ 5 via a cross-product kernel.",
+      "clause": "strict-bound",
+      "conclusion": "An envelope meeting the bound excludes equality of the least dimension with n(n+1)/2. Conversely, strict inequality for the least embedding dimension gives a witness after projection by Proposition 3.2.",
+      "definitions": "The consecutive product n(n+1) is even. Its natural quotient by 2 is the triangular number, and it is positive throughout the stated range.",
+      "dependencies": "The frozen target uses Mathlib basis and dimension APIs. For the mathematical equivalence use CFV Definition 3.1, Proposition 3.2 and Theorem 3.5. The separate adapter compiles against trureturing ae730907a652f2aa2eabd563a82c9a38e038b9d3 and applies EvolutionEnvelopeBound.result (lines 684–695).",
+      "hypotheses": "The known finite triangular upper bound yields a least attainable finite dimension. All dimensions compared are natural numbers.",
+      "nonvacuity": "Finite envelopes exist by CFV Theorem 3.5, and each allowed dimension has input algebras over any field.",
+      "quantifiers": "The dimension bound holds for a finite envelope for every algebra over every field in dimensions n ≥ 4.",
+      "scope_and_credit": "CFV Q3.7 and the first sentence of KMV Q42 are answered in this range. Liu's Theorem 1.2 gives the wider written classification. The pinned trureturing theorem constructs the smaller envelope.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "149df35305c8f34c43cd71eea836e1ba7eb2445588298c93c14b54d3944c7490",
+  "repository": "lean4human/L4H-20261208-023412-C9AC-CFVEvolutionEnvelopeAttainmentDimAtLeastFour",
+  "reviewer_operation": "site-review-sFnHXxMZdw-fQo-Sm1r2aN82wbk5gPqh2NJNbXS0SFw",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I read CFV arXiv:2609.32784v1 Q3.7 (p. 7), Definition 3.1 and Proposition 3.2 (p. 5), Theorem 3.5 (p. 6) and Corollary 3.6 (p. 7), and KMV arXiv:2610.22248v1 Q42 (p. 26). The five clause pairs cover the arbitrary field and finite input, the actual natural basis and ambient multiplication, the embedding, the entire product span inclusion and the strict dimension bound. The upper-bound reformulation uses the minimum over finite embeddings and the dimension-preserving projection in Proposition 3.2. It records the nonattainment direction as the positive Lean proposition. The restriction n ≥ 4 is explicit in both languages. The frozen target and its positive proof adapter were independently compiled at the matching toolchain.",
+  "source_digest": "e69822d5e422d5ad2f34f6538f8541ffc5370b7f8989d7b5d8e8a64831937e80",
+  "target_id": "proposition"
+}
