@@ -6,7 +6,7 @@ universe u v
 
 open D5.S3.QuadraticForms.EvolutionAlgebras.DerivationAnnihilatorObstruction
 
-theorem wishpool_solution : wishpool_target_prop.{u, v} := by
+theorem wishpool_solution : wishpool_target_prop := by
   intro K _ A _ _ _ μ comm n hdim hn
   obtain ⟨I, hI, ν, f, hE, hf, hmul, hspan, hbound⟩ :=
     D5.S3.QuadraticForms.EvolutionAlgebras.EvolutionEnvelopeBound.result μ comm hdim hn
